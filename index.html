@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Lanzamiento de Marca · Apoyamuñecas Ergonómico AR</title>
+<style>
+:root{
+  --bg:#0d0d0d;
+  --surface:#161616;
+  --card:#1e1e1e;
+  --border:#2a2a2a;
+  --accent:#c8f135;
+  --accent2:#7c6af7;
+  --text:#f0f0f0;
+  --muted:#888;
+  --warn:#f5a623;
+  --danger:#ff5252;
+  --ok:#4caf50;
+  --radius:10px;
+  --font:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(13,13,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:none;color:var(--muted);font-size:13px;padding:14px 18px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:.2s}
+nav button.active,nav button:hover{color:var(--text);border-bottom-color:var(--accent)}
+
+/* SECTIONS */
+.page{display:none;padding:32px 20px;max-width:820px;margin:0 auto}
+.page.active{display:block}
+
+/* HERO */
+.hero{padding:48px 20px 32px;max-width:820px;margin:0 auto}
+.tag{display:inline-block;background:var(--accent);color:#000;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:20px;margin-bottom:16px;text-transform:uppercase}
+.hero h1{font-size:clamp(26px,5vw,42px);font-weight:700;line-height:1.15;margin-bottom:12px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:15px;max-width:560px}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px}
+.card-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:14px}
+h2{font-size:20px;font-weight:600;margin-bottom:6px}
+h3{font-size:15px;font-weight:600;margin-bottom:8px}
+p{margin-bottom:10px;color:#ccc}
+ul{padding-left:18px;color:#ccc}
+ul li{margin-bottom:6px}
+strong{color:var(--text);font-weight:600}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:24px}
+.tl-dot{position:absolute;left:-28px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--border);border:2px solid var(--border);z-index:1}
+.tl-item.done .tl-dot{background:var(--accent);border-color:var(--accent)}
+.tl-item.now .tl-dot{background:var(--accent2);border-color:var(--accent2);box-shadow:0 0 0 4px rgba(124,106,247,.2)}
+.tl-item.future .tl-dot{background:var(--bg);border-color:var(--muted)}
+.tl-week{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.tl-title{font-size:15px;font-weight:600;margin-bottom:6px}
+.tl-body{font-size:13px;color:#aaa;line-height:1.6}
+
+/* CHECKLIST */
+.check-list{list-style:none;padding:0}
+.check-list li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;color:#ccc}
+.check-list li:last-child{border-bottom:none}
+.check-list li input{margin-top:3px;accent-color:var(--accent);flex-shrink:0;width:16px;height:16px;cursor:pointer}
+.check-list li.done-item label{text-decoration:line-through;color:var(--muted)}
+
+/* GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:600px){.grid3{grid-template-columns:1fr 1fr}}
+
+/* STAT BOXES */
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center}
+.stat-n{font-size:28px;font-weight:700;color:var(--accent)}
+.stat-l{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* PLATFORM CARDS */
+.plat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+.plat-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.plat-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.plat-name{font-weight:600;font-size:15px}
+.plat-sub{font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;margin-bottom:6px}
+.badge.pri{background:rgba(200,241,53,.15);color:var(--accent)}
+.badge.sec{background:rgba(124,106,247,.15);color:var(--accent2)}
+.badge.warn{background:rgba(245,166,35,.15);color:var(--warn)}
+
+/* FUNNEL */
+.funnel-step{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.funnel-step:last-child{border-bottom:none}
+.funnel-num{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#000;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.funnel-body{flex:1}
+.funnel-title{font-weight:600;font-size:14px}
+.funnel-desc{font-size:13px;color:#aaa}
+.funnel-kpi{font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
+
+/* PROGRESS */
+.progress-track{background:var(--border);border-radius:20px;height:6px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+
+/* ALERT */
+.alert{padding:12px 16px;border-radius:var(--radius);font-size:13px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+.alert.info{background:rgba(124,106,247,.12);border:1px solid rgba(124,106,247,.3)}
+.alert.warn{background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.25)}
+.alert.ok{background:rgba(76,175,80,.1);border:1px solid rgba(76,175,80,.25)}
+.alert-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+
+/* COUNTER */
+.unit-counter{background:var(--card);border:1px solid var(--accent);border-radius:var(--radius);padding:20px;text-align:center;margin-bottom:20px}
+.unit-counter .big{font-size:56px;font-weight:700;color:var(--accent);line-height:1}
+.unit-counter .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.unit-counter .btns{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.unit-counter button{background:var(--border);color:var(--text);border:none;border-radius:8px;padding:8px 22px;font-size:16px;cursor:pointer}
+.unit-counter button:hover{background:var(--accent);color:#000}
+.unit-counter .bar-wrap{margin-top:14px}
+.unit-counter .bar-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px}
+
+/* SECTION HEADER */
+.sec-header{margin-bottom:22px}
+.sec-header h2{font-size:22px;font-weight:700}
+.sec-header p{color:var(--muted);font-size:14px;margin-top:4px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="tag">Plan completo</span>
+  <h1>Lanzamiento de marca<br><span>desde cero · Argentina 2026</span></h1>
+  <p>Apoyamuñecas ergonómico deslizante · Estrategia de marca, contenido, canales y primeras 25 ventas.</p>
+</div>
+
+<nav>
+  <button class="active" onclick="show('roadmap',this)">🗓 Roadmap</button>
+  <button onclick="show('marca',this)">🎨 Marca</button>
+  <button onclick="show('contenido',this)">📱 Contenido</button>
+  <button onclick="show('canales',this)">🛒 Canales</button>
+  <button onclick="show('mercado',this)">📊 Mercado</button>
+  <button onclick="show('25ventas',this)">🎯 25 ventas</button>
+  <button onclick="show('checklist',this)">✅ Checklist</button>
+</nav>
+
+<!-- ROADMAP -->
+<div id="roadmap" class="page active">
+  <div class="sec-header">
+    <h2>Roadmap de lanzamiento</h2>
+    <p>Empezás hoy. El lanzamiento de ventas es en semana 7–8.</p>
+  </div>
+
+  <div class="alert info"><span class="alert-icon">💡</span><span>El contenido debe arrancar <strong>mínimo 6–8 semanas antes</strong> de vender. Las cuentas nuevas necesitan tracción orgánica antes de que tenga sentido invertir en tráfico.</span></div>
+
+  <div class="card">
+    <div class="card-title">Línea de tiempo completa</div>
+    <div class="timeline">
+
+      <div class="tl-item now">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Semana 1–2 · Ahora</div>
+        <div class="tl-title">⚙️ Fundaciones</div>
+        <div class="tl-body">
+          Definir nombre de marca y registrar usuario en IG/TikTok/ML.<br>
+          Crear identidad visual básica: logo, paleta, tipografía.<br>
+          Pedir muestra al proveedor (1–2 unidades para fotos y video).<br>
+          Configurar cuenta de MercadoLibre, CUIT, cuenta bancaria para cobros.<br>
+          Definir el precio de venta final.
+        </div>
+      </div>
+
+      <div class="tl-item future">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Semana 2–4 · Precalentamiento</div>
+        <div class="tl-title">📸 Producción de contenido</div>
+        <div class="tl-body">
+          Sesión fotográfica del producto con diferentes setups (escritorio minimalista, setup gamer, oficina).<br>
+          Grabar 10–15 videos cortos: demostración del deslizamiento, unboxing, problema que soluciona.<br>
+          Subir 3–4 posts por semana. No vendas nada todavía — solo educá y generá curiosidad.<br>
+          Seguir cuentas de nicho: gamers AR, setups, ergonomía, trabajo remoto.<br>
+          Publicar en TikTok y Reels al mismo tiempo con el mismo contenido.
+        </div>
+      </div>
+
+      <div class="tl-item future">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Semana 4–6 · Tracción</div>
+        <div class="tl-title">🔥 Comunidad y prueba social</div>
+        <div class="tl-body">
+          Enviar 2–3 unidades gratis a microinfluencers de setup/gaming AR (1k–15k seguidores).<br>
+          Publicar "antes y después" de la postura de la muñeca.<br>
+          Crear lista de espera en IG Stories ("¿querés ser de los primeros en tenerlo? comentá 🙋").<br>
+          Subir la publicación en MercadoLibre en modo "pausa" o sin stock declarado para testear el listing.<br>
+          Empezar a coleccionar reseñas: pediles a conocidos que prueben y graben su reacción.
+        </div>
+      </div>
+
+      <div class="tl-item future">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Semana 6–7 · Preventa</div>
+        <div class="tl-title">🚀 Lanzamiento preventa</div>
+        <div class="tl-body">
+          Anunciar fecha de llegada del primer lote.<br>
+          Abrir preventa con 10–15% de descuento por "early adopters".<br>
+          Activar el listing en MercadoLibre con fotos profesionales y descripción optimizada.<br>
+          Publicar stories de cuenta regresiva diaria.<br>
+          Primer posteo pagado: $15–20 USD en Meta Ads segmentado a gamers y trabajadores remotos en AMBA.
+        </div>
+      </div>
+
+      <div class="tl-item future">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Semana 8–10 · Llegada del lote</div>
+        <div class="tl-title">📦 Lanzamiento oficial y despachos</div>
+        <div class="tl-body">
+          Grabar el proceso de desempaque del lote (contenido auténtico que genera confianza).<br>
+          Despachar preventa. Pedir foto o video a cada comprador para reseña.<br>
+          Subir primeras reseñas reales a MercadoLibre y IG.<br>
+          Ajustar precio y descripción según feedback.<br>
+          Evaluar si hay que pedir segundo lote.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="stat-box"><div class="stat-n">8</div><div class="stat-l">semanas mínimas de contenido antes de vender</div></div>
+    <div class="stat-box"><div class="stat-n">3–4</div><div class="stat-l">posts por semana desde el día 1</div></div>
+    <div class="stat-box"><div class="stat-n">2–3</div><div class="stat-l">micro-influencers para prueba social inicial</div></div>
+  </div>
+</div>
+
+<!-- MARCA -->
+<div id="marca" class="page">
+  <div class="sec-header">
+    <h2>Construcción de marca</h2>
+    <p>Lo que tenés que resolver antes de publicar el primer contenido.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Nombre y posicionamiento</div>
+    <h3>¿Qué tiene que transmitir tu marca?</h3>
+    <p>El Carpio original apunta a diseño y precisión. Vos podés apropiarte de un ángulo más cercano y local: <strong>ergonomía accesible para el argentino que trabaja muchas horas frente a una pantalla</strong>.</p>
+    <div class="alert ok" style="margin-top:10px"><span class="alert-icon">✅</span><span>Criterios para el nombre: corto (1–2 palabras), fácil de pronunciar, disponible en IG/TikTok, .com o .com.ar disponible. Evitá palabras en inglés que el algoritmo no favorece en búsquedas locales.</span></div>
+    <p style="margin-top:8px"><strong>Ideas de categoría:</strong> palabras relacionadas con flujo, deslizamiento, muñeca, precisión, descanso. Ejemplo de dirección: "Deriva", "Glide AR", "Apoyo", "Muñe", "Flow Pad".</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Identidad visual mínima</div>
+      <ul>
+        <li>Logo simple: funciona en blanco sobre negro y al revés</li>
+        <li>1 color primario + 1 color acento</li>
+        <li>1 fuente para títulos, 1 para cuerpo</li>
+        <li>Template de IG: fondo, tipografía y filtro de foto consistente</li>
+        <li>Foto de perfil: logo, no producto</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Tono de comunicación</div>
+      <ul>
+        <li><strong>Cercano:</strong> hablás de vos a vos, como un amigo gamer</li>
+        <li><strong>Educativo:</strong> el 90% no sabe qué es esto todavía</li>
+        <li><strong>Honesto:</strong> mostrás el producto real, no renders</li>
+        <li><strong>Local:</strong> referencias argentinas, precio en pesos</li>
+        <li><strong>Sin corporativo:</strong> nada de "calidad premium garantizada"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Propuesta de valor única (UVP)</div>
+    <p>Esto tiene que estar claro en tu bio de IG y en el título de ML. Una sola oración:</p>
+    <div style="background:var(--bg);border-left:3px solid var(--accent);padding:12px 16px;border-radius:4px;font-size:15px;color:var(--accent)">
+      "El primer apoyamuñecas que se mueve con tu mano — hecho para setups argentinos."
+    </div>
+    <p style="margin-top:10px;font-size:13px;color:var(--muted)">Podés adaptarla, pero el mensaje tiene que responder: ¿qué es? ¿qué lo hace diferente? ¿para quién?</p>
+  </div>
+</div>
+
+<!-- CONTENIDO -->
+<div id="contenido" class="page">
+  <div class="sec-header">
+    <h2>Estrategia de contenido</h2>
+    <p>TikTok e Instagram desde cero. Qué publicar, cuándo y cómo.</p>
+  </div>
+
+  <div class="alert warn"><span class="alert-icon">⚠️</span><span>Con una cuenta nueva, el algoritmo de TikTok es más amigable que el de Instagram: te puede dar 10k–50k views en el primer video si da con el nicho. <strong>Priorizá TikTok para tracción inicial, IG para comunidad y conversión.</strong></span></div>
+
+  <div class="card">
+    <div class="card-title">Los 5 tipos de contenido que funcionan para este producto</div>
+
+    <div class="funnel-step">
+      <div class="funnel-num">1</div>
+      <div class="funnel-body">
+        <div class="funnel-title">El "wow" del deslizamiento</div>
+        <div class="funnel-desc">Video corto (8–15 seg) mostrando cómo el apoyamuñecas desliza suavemente. Sin hablar. Solo el movimiento sobre el pad. Es el gancho más potente.</div>
+      </div>
+      <div class="funnel-kpi">Alta viralidad</div>
+    </div>
+
+    <div class="funnel-step">
+      <div class="funnel-num">2</div>
+      <div class="funnel-body">
+        <div class="funnel-title">Problema → Solución</div>
+        <div class="funnel-desc">"¿Cuántas horas pasás con el mouse? Esto te va a cambiar la vida." Mostrás dolor (muñeca cansada) y después la solución. Formato Reels/TikTok de 30–45 seg.</div>
+      </div>
+      <div class="funnel-kpi">Alta conversión</div>
+    </div>
+
+    <div class="funnel-step">
+      <div class="funnel-num">3</div>
+      <div class="funnel-body">
+        <div class="funnel-title">Setup tour con el producto</div>
+        <div class="funnel-desc">Mostrás un setup completo donde el apoyamuñecas es el protagonista. Atrae al segmento setup lover que quiere que todo se vea bien.</div>
+      </div>
+      <div class="funnel-kpi">Engagement alto</div>
+    </div>
+
+    <div class="funnel-step">
+      <div class="funnel-num">4</div>
+      <div class="funnel-body">
+        <div class="funnel-title">Educación: "¿por qué importa la ergonomía?"</div>
+        <div class="funnel-desc">Posts de carrusel en IG explicando lesiones de muñeca, síndrome del túnel carpiano, cómo prevenirlo. Posiciona tu marca como autoridad.</div>
+      </div>
+      <div class="funnel-kpi">SEO orgánico</div>
+    </div>
+
+    <div class="funnel-step">
+      <div class="funnel-num">5</div>
+      <div class="funnel-body">
+        <div class="funnel-title">Detrás de escena / proceso</div>
+        <div class="funnel-desc">Cómo llegó el producto, el packaging, vos preparando los pedidos. Humaniza la marca y genera confianza en una tienda nueva.</div>
+      </div>
+      <div class="funnel-kpi">Confianza</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Frecuencia mínima</div>
+      <ul>
+        <li><strong>TikTok:</strong> 1 video diario las primeras 2 semanas (si podés), luego 4–5/semana</li>
+        <li><strong>Instagram Reels:</strong> 3–4 por semana</li>
+        <li><strong>IG Stories:</strong> todos los días — encuestas, preguntas, "¿sabías que?"</li>
+        <li><strong>IG Feed/Carrusel:</strong> 2 por semana con contenido educativo</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Hashtags recomendados (IG)</div>
+      <ul>
+        <li>#setupgamer #setupargentina #homeoffice</li>
+        <li>#ergonomia #trabajodesdeacasa</li>
+        <li>#accesoriospc #perifericos</li>
+        <li>#gamingsetup #desksetup</li>
+        <li>Mezclar: 3 grandes + 4 medianos + 3 pequeños por post</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Microinfluencers: el atajo más efectivo</div>
+    <p>No necesitás grandes influencers. Buscá perfiles argentinos de <strong>1.000 a 20.000 seguidores</strong> en los nichos: setup gamer, trabajo remoto, productividad, tecnología.</p>
+    <div class="alert ok"><span class="alert-icon">✅</span><span>Ofrece el producto gratis a cambio de un reel/video honesto. No exijas guión. La autenticidad convierte mejor que el contenido producido. Apuntá a 3–5 microinfluencers en las primeras semanas.</span></div>
+    <p>Dónde encontrarlos: buscá en IG con hashtags #setupgamer #setupargentina y filtrá por cuentas con buena interacción (likes vs. seguidores).</p>
+  </div>
+</div>
+
+<!-- CANALES -->
+<div id="canales" class="page">
+  <div class="sec-header">
+    <h2>Canales de venta</h2>
+    <p>Dónde y cómo vender. Prioridades y configuración.</p>
+  </div>
+
+  <div class="plat">
+    <div class="plat-head">
+      <div class="plat-icon" style="background:#ffe600;color:#000">ML</div>
+      <div><div class="plat-name">MercadoLibre</div><div class="plat-sub">Canal prioritario #1</div></div>
+    </div>
+    <span class="badge pri">PRIORITARIO</span>
+    <p>Es donde el argentino busca cuando tiene intención de compra. Un buen listing en ML puede generar ventas sin que tengas ni un seguidor en redes.</p>
+    <ul>
+      <li><strong>Título:</strong> incluí las palabras clave exactas que buscaría alguien: "apoyamuñecas ergonómico mouse deslizante silicona"</li>
+      <li><strong>Fotos:</strong> mínimo 8 fotos: producto solo, en uso, detalle de la textura, base con teflón, medidas, comparativa de tamaño</li>
+      <li><strong>Descripción:</strong> empezá con el problema que resuelve, no con las características técnicas</li>
+      <li><strong>Precio:</strong> poner envío gratis (sumalo al precio) mejora mucho la conversión</li>
+      <li><strong>Primeras reseñas:</strong> las 5 primeras reseñas son críticas — pedíselas a conocidos que compren</li>
+    </ul>
+    <div class="alert warn" style="margin-top:12px"><span class="alert-icon">⚠️</span><span>ML cobra ~17% de comisión + IVA sobre esa comisión. Calculalo en tu precio de venta.</span></div>
+  </div>
+
+  <div style="height:12px"></div>
+
+  <div class="plat">
+    <div class="plat-head">
+      <div class="plat-icon" style="background:#7c6af7;color:#fff">IG</div>
+      <div><div class="plat-name">Instagram Shop / Link en bio</div><div class="plat-sub">Canal #2 — convierte a tu comunidad</div></div>
+    </div>
+    <span class="badge sec">SECUNDARIO</span>
+    <p>Activá el link en bio desde el día 1, aunque no tengas tienda propia todavía. Podés usar Linktree o similar y mandar tráfico a tu listing de ML.</p>
+    <ul>
+      <li>Cuando tengas +50 ventas en ML, evaluá abrir tienda propia con Tiendanube o Shopify Argentina</li>
+      <li>Tiendanube cobra ~1.5% por venta en el plan básico — mejor margen que ML</li>
+      <li>IG Shopping: podés etiquetar productos en posts y stories una vez que tengas catálogo aprobado</li>
+    </ul>
+  </div>
+
+  <div style="height:12px"></div>
+
+  <div class="plat">
+    <div class="plat-head">
+      <div class="plat-icon" style="background:#ff0050;color:#fff">TT</div>
+      <div><div class="plat-name">TikTok Shop</div><div class="plat-sub">Canal #3 — para más adelante</div></div>
+    </div>
+    <span class="badge warn">FASE 2</span>
+    <p>TikTok Shop todavía está en expansión en Argentina. Por ahora usá TikTok solo para contenido y mandá tráfico a ML. Cuando esté disponible en AR, es un canal muy potente para este tipo de producto visual.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="card-title">¿Tienda web propia desde el inicio?</div>
+    <div class="alert info"><span class="alert-icon">💡</span><span><strong>No en la fase 1.</strong> Una tienda propia requiere tiempo, inversión en tráfico pago y genera fricción adicional. Usá ML para las primeras 50–100 ventas y validar el producto. Luego migrá paulatinamente a Tiendanube para mejorar el margen.</span></div>
+  </div>
+</div>
+
+<!-- MERCADO -->
+<div id="mercado" class="page">
+  <div class="sec-header">
+    <h2>Análisis de mercado</h2>
+    <p>A quién le vendés, dónde están y cuánto están dispuestos a pagar.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Segmentos de cliente</div>
+    <div class="grid2">
+      <div>
+        <h3>🎮 Gamer activo (18–30 años)</h3>
+        <p style="font-size:13px">Pasa 4–8 horas diarias con el mouse. Ya invirtió en periféricos premium. Sabe lo que es el Carpio original pero le cae caro o lejos. <strong>Mayor disposición a pagar, más rápido decide.</strong></p>
+        <div class="badge pri">Prioritario</div>
+      </div>
+      <div>
+        <h3>💻 Trabajador remoto (25–45 años)</h3>
+        <p style="font-size:13px">Home office fijo, preocupación real por la ergonomía. Puede justificar la compra como "inversión en salud". Menos impulsivo, necesita más educación. <strong>Ticket más alto, ciclo de venta más largo.</strong></p>
+        <div class="badge sec">Secundario</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Contexto competitivo en Argentina (Mercado Libre)</div>
+    <ul>
+      <li><strong>Competencia directa:</strong> prácticamente nula. No existe ningún producto igual en ML Argentina.</li>
+      <li><strong>Competencia indirecta:</strong> apoyamuñecas estáticos de tela/gel a $5.000–$20.000 ARS. Son inferiores y no tienen el diferencial del deslizamiento.</li>
+      <li><strong>Importado original (Carpio):</strong> llega con flete internacional, aduana informal, precio final ≥ USD 45. Sos 40–50% más barato siendo local.</li>
+    </ul>
+    <div class="alert ok" style="margin-top:10px"><span class="alert-icon">✅</span><span>Tenés ventana de exclusividad real. El primero en posicionarse bien en ML y redes con este producto va a ser muy difícil de desplazar.</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Precio sugerido</div>
+    <div class="grid3">
+      <div class="stat-box"><div class="stat-n" style="font-size:20px">Entrada</div><div class="stat-l">USD 14–16<br>Para testear el mercado</div></div>
+      <div class="stat-box"><div class="stat-n" style="font-size:20px">Óptimo</div><div class="stat-l">USD 18–22<br>Mejor margen + percepción de valor</div></div>
+      <div class="stat-box"><div class="stat-n" style="font-size:20px">Premium</div><div class="stat-l">USD 24–28<br>Con branding sólido y reseñas</div></div>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:var(--muted)">* El Carpio original vale USD 34–45. Tu producto, siendo local y más accesible, puede justificar USD 18–22 sin fricción. Subir a USD 24+ requiere marca establecida y prueba social.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Tamaño estimado del mercado accesible</div>
+    <p>No hay datos específicos de Argentina, pero tomando referencias:</p>
+    <ul>
+      <li>Argentina tiene ~10 millones de gamers activos y ~4 millones de trabajadores remotos regulares</li>
+      <li>El segmento que gasta en periféricos premium es ~5–10% de eso: <strong>500k–1M potenciales compradores</strong></li>
+      <li>Con solo capturar el 0.1% de ese segmento en el primer año = <strong>500–1.000 ventas</strong></li>
+      <li>A USD 20/unidad = <strong>USD 10.000–20.000 de facturación anual</strong> con escala mínima</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 25 VENTAS -->
+<div id="25ventas" class="page">
+  <div class="sec-header">
+    <h2>Primeras 25 ventas</h2>
+    <p>Cómo vender el primer lote lo más rápido posible desde cero.</p>
+  </div>
+
+  <div class="unit-counter">
+    <div class="big" id="counter">0</div>
+    <div class="sub">unidades vendidas de 25</div>
+    <div class="btns">
+      <button onclick="dec()">−</button>
+      <button onclick="inc()">+</button>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-label"><span>Progreso</span><span id="pct">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="bar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="alert info"><span class="alert-icon">💡</span><span>Las primeras 25 ventas son las más difíciles porque no tenés reseñas ni historial. El objetivo es conseguirlas en menos de 30 días desde el lanzamiento usando los canales que ya construiste.</span></div>
+
+  <div class="card">
+    <div class="card-title">Plan concreto · Las 25 ventas en orden de prioridad</div>
+
+    <div class="funnel-step">
+      <div class="funnel-num">1</div>
+      <div class="funnel-body">
+        <div class="funnel-title">Red cercana — 5 ventas rápidas</div>
+        <div class="funnel-desc">Amigos, familia, conocidos del trabajo. Pediles que compren a través de ML (no en efectivo) para que generes las primeras reseñas. Ofreceles precio de costo. Estas reseñas son la base de todo.</div>
+      </div>
+      <div class="funnel-kpi">5 u.</div>
+    </div>
+
+    <div class="funnel-step">
+      <div class="funnel-num">2</div>
+      <div class="funnel-body">
+        <div class="funnel-title">Microinfluencers — 5–8 ventas indirectas</div>
+        <div class="funnel-desc">Los 3–4 microinfluencers que recibieron el producto gratis publican su reseña. Incluso con audiencias chicas, 1–2 ventas por influencer es realista si el contenido es auténtico.</div>
+      </div>
+      <div class="funnel-kpi">5–8 u.</div>
+    </div>
+
+    <div class="funnel-step">
+      <div class="funnel-num">3</div>
+      <div class="funnel-body">
+        <div class="funnel-title">Comunidades y grupos — 5 ventas</div>
+        <div class="funnel-desc">Publicá en grupos de Facebook de gaming Argentina, setups, trabajo remoto. Reddit r/argentina y r/ArgentinaBuenosAires. Discord de gaming. No spamees — entrá con valor: "hice algo para la comunidad local, qué les parece?" con el video del deslizamiento.</div>
+      </div>
+      <div class="funnel-kpi">5 u.</div>
+    </div>
+
+    <div class="funnel-step">
+      <div class="funnel-num">4</div>
+      <div class="funnel-body">
+        <div class="funnel-title">Contenido orgánico viral — 5 ventas</div>
+        <div class="funnel-desc">Un solo video que despegue en TikTok o Reels puede generar 5–10 ventas de golpe. El contenido del "deslizamiento" tiene potencial viral alto. Publicá variaciones del mismo concepto hasta que una pegue.</div>
+      </div>
+      <div class="funnel-kpi">5 u.</div>
+    </div>
+
+    <div class="funnel-step">
+      <div class="funnel-num">5</div>
+      <div class="funnel-body">
+        <div class="funnel-title">Meta Ads (pauta mínima) — 2–5 ventas</div>
+        <div class="funnel-desc">USD 15–20 en un reel boosteado segmentado a: Hombres 18–35, Argentina (AMBA + Córdoba + Rosario), intereses: gaming, home office, periféricos de PC. Usá el video más performante de forma orgánica.</div>
+      </div>
+      <div class="funnel-kpi">2–5 u.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Timeline realista de las 25 ventas</div>
+    <div class="grid3">
+      <div class="stat-box"><div class="stat-n">Día 1–3</div><div class="stat-l">5 ventas red cercana</div></div>
+      <div class="stat-box"><div class="stat-n">Día 4–14</div><div class="stat-l">10–13 ventas entre influencers, comunidades y orgánico</div></div>
+      <div class="stat-box"><div class="stat-n">Día 15–30</div><div class="stat-l">7–10 ventas con pauta + ML posicionado</div></div>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:var(--muted)">Con 5 reseñas positivas en ML, el listing escala solo porque el algoritmo de ML favorece productos con historial de ventas y buenos puntajes.</p>
+  </div>
+
+  <div class="alert ok"><span class="alert-icon">🎯</span><span><strong>La clave de las primeras 25 ventas no es el marketing — es la prueba social.</strong> Con 0 reseñas, nadie compra. Con 5 reseñas de 5 estrellas, el canal empieza a fluir solo. Todo el esfuerzo inicial es para generar esas primeras reseñas.</span></div>
+</div>
+
+<!-- CHECKLIST -->
+<div id="checklist" class="page">
+  <div class="sec-header">
+    <h2>Checklist de lanzamiento</h2>
+    <p>Marcá cada ítem a medida que lo completás. Se guarda automáticamente.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Fundaciones del negocio</div>
+    <ul class="check-list" id="cl-1">
+      <li><input type="checkbox" id="c1" onchange="save()"><label for="c1">Definir nombre de marca y verificar disponibilidad en IG, TikTok y ML</label></li>
+      <li><input type="checkbox" id="c2" onchange="save()"><label for="c2">Crear CUIT o verificar que el existente habilita actividad comercial</label></li>
+      <li><input type="checkbox" id="c3" onchange="save()"><label for="c3">Abrir cuenta bancaria / MercadoPago para recibir pagos</label></li>
+      <li><input type="checkbox" id="c4" onchange="save()"><label for="c4">Pedir muestra al proveedor de Alibaba (1–2 unidades)</label></li>
+      <li><input type="checkbox" id="c5" onchange="save()"><label for="c5">Verificar calidad de la muestra: deslizamiento, textura, resistencia</label></li>
+      <li><input type="checkbox" id="c6" onchange="save()"><label for="c6">Confirmar precio final de venta y margen</label></li>
+      <li><input type="checkbox" id="c7" onchange="save()"><label for="c7">Confirmar NCM con despachante de aduanas</label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Marca e identidad</div>
+    <ul class="check-list">
+      <li><input type="checkbox" id="c8" onchange="save()"><label for="c8">Crear logo simple (Canva, Figma o diseñador freelance)</label></li>
+      <li><input type="checkbox" id="c9" onchange="save()"><label for="c9">Definir paleta de colores y tipografías</label></li>
+      <li><input type="checkbox" id="c10" onchange="save()"><label for="c10">Crear template de Instagram Stories y posts</label></li>
+      <li><input type="checkbox" id="c11" onchange="save()"><label for="c11">Redactar bio de IG con UVP clara</label></li>
+      <li><input type="checkbox" id="c12" onchange="save()"><label for="c12">Crear link en bio (Linktree o similar)</label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Producción de contenido</div>
+    <ul class="check-list">
+      <li><input type="checkbox" id="c13" onchange="save()"><label for="c13">Sesión fotográfica del producto (mínimo 15 fotos útiles)</label></li>
+      <li><input type="checkbox" id="c14" onchange="save()"><label for="c14">Grabar video "deslizamiento" — el gancho principal</label></li>
+      <li><input type="checkbox" id="c15" onchange="save()"><label for="c15">Grabar video "problema → solución" (30–45 seg)</label></li>
+      <li><input type="checkbox" id="c16" onchange="save()"><label for="c16">Crear 2 carruseles educativos para IG (ergonomía, túnel carpiano)</label></li>
+      <li><input type="checkbox" id="c17" onchange="save()"><label for="c17">Tener banco de 10 piezas de contenido antes del primer posteo</label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">MercadoLibre</div>
+    <ul class="check-list">
+      <li><input type="checkbox" id="c18" onchange="save()"><label for="c18">Crear cuenta de vendedor en ML</label></li>
+      <li><input type="checkbox" id="c19" onchange="save()"><label for="c19">Redactar título optimizado con palabras clave</label></li>
+      <li><input type="checkbox" id="c20" onchange="save()"><label for="c20">Preparar 8+ fotos para el listing</label></li>
+      <li><input type="checkbox" id="c21" onchange="save()"><label for="c21">Redactar descripción orientada al problema que resuelve</label></li>
+      <li><input type="checkbox" id="c22" onchange="save()"><label for="c22">Configurar envío gratis (sumado al precio)</label></li>
+      <li><input type="checkbox" id="c23" onchange="save()"><label for="c23">Publicar listing (puede estar en pausa hasta tener stock)</label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Lanzamiento y primeras ventas</div>
+    <ul class="check-list">
+      <li><input type="checkbox" id="c24" onchange="save()"><label for="c24">Identificar 3–5 microinfluencers y contactarlos</label></li>
+      <li><input type="checkbox" id="c25" onchange="save()"><label for="c25">Enviar producto gratis a microinfluencers confirmados</label></li>
+      <li><input type="checkbox" id="c26" onchange="save()"><label for="c26">Publicar en grupos de Facebook gaming / home office AR</label></li>
+      <li><input type="checkbox" id="c27" onchange="save()"><label for="c27">Conseguir 5 primeras ventas de red cercana con reseña en ML</label></li>
+      <li><input type="checkbox" id="c28" onchange="save()"><label for="c28">Crear primera pauta de Meta Ads (USD 15–20)</label></li>
+      <li><input type="checkbox" id="c29" onchange="save()"><label for="c29">Alcanzar 25 ventas y pedir segundo lote</label></li>
+    </ul>
+  </div>
+
+  <div id="progress-summary" class="card" style="text-align:center">
+    <div class="card-title">Tu progreso total</div>
+    <div class="stat-n" id="progress-num" style="font-size:36px;color:var(--accent)">0/29</div>
+    <div class="progress-track" style="margin-top:12px"><div class="progress-fill" id="total-bar" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div style="height:60px"></div>
+
+<script>
+// NAV
+function show(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// COUNTER
+var count = 0;
+function inc(){ if(count<25){count++;upd();} }
+function dec(){ if(count>0){count--;upd();} }
+function upd(){
+  document.getElementById('counter').textContent=count;
+  var p=Math.round(count/25*100);
+  document.getElementById('pct').textContent=p+'%';
+  document.getElementById('bar').style.width=p+'%';
+}
+
+// CHECKLIST
+function save(){
+  var total=0,checked=0;
+  document.querySelectorAll('.check-list input[type=checkbox]').forEach(function(cb){
+    total++;
+    if(cb.checked){checked++;cb.parentElement.classList.add('done-item');}
+    else{cb.parentElement.classList.remove('done-item');}
+  });
+  document.getElementById('progress-num').textContent=checked+'/'+total;
+  document.getElementById('total-bar').style.width=Math.round(checked/total*100)+'%';
+  // persist in sessionStorage
+  var state={};
+  document.querySelectorAll('.check-list input').forEach(function(cb){state[cb.id]=cb.checked;});
+  try{sessionStorage.setItem('cl',JSON.stringify(state));}catch(e){}
+}
+
+// Restore
+try{
+  var saved=JSON.parse(sessionStorage.getItem('cl')||'{}');
+  Object.keys(saved).forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.checked=saved[id];}
+  });
+  save();
+}catch(e){}
+</script>
+</body>
+</html>
